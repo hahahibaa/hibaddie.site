@@ -1,12 +1,11 @@
 ---
 # Each item becomes one row. Add as many as you like; newest first.
 items:
-  # TODO: confirm the department/lab name and Varun Reja's official title, and
-  # swap "present" for an end month once you know it.
+  # TODO: swap "present" for an end month once you know when this wraps up.
   - title: Research Intern
-    org: IIT Bombay
-    period: Dec 2026 – present
-    description: Quadruped navigation and SLAM on live construction sites, with Varun Reja. Camera, LiDAR and IMU fusion for progress tracking, repeatable autonomous scan routes, and low-cost ESP32 IoT sensors feeding a site digital twin.
+    org: Civil Engineering, IIT Bombay
+    period: Nov 2026 – present
+    description: Quadruped navigation and SLAM on live construction sites, under Prof. Varun Kumar Reja. Camera, LiDAR and IMU fusion for progress tracking, repeatable autonomous scan routes, and low-cost ESP32 IoT sensors feeding a site digital twin.
 
   - title: Research Intern
     org: Smart Materials Lab, IIT Indore

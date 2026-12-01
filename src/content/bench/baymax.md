@@ -7,7 +7,7 @@ draft: false
 ---
 
 <figure class="film">
-<video src="/film/soft_robot_zoom.mp4" poster="/film/poster.png" autoplay muted loop playsinline preload="none" width="1920" height="1080"></video>
+<video src="/film/soft_robot_zoom.mp4" poster="/film/poster.jpg" autoplay muted loop playsinline preload="none" width="1920" height="1080"></video>
 <figcaption>From concept to chamber: my soft pneumatic finger, simulated in MATLAB — a first step toward a real-life soft robot inspired by Baymax.</figcaption>
 </figure>
 

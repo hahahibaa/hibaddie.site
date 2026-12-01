@@ -2688,3 +2688,38 @@ body.scrolling .click-me {
     animation: none;
   }
 }
+
+/* the project name on a featured card is its own link to the full log */
+.card-open {
+  color: var(--gold-hi);
+  text-decoration: underline;
+  text-decoration-color: rgba(201, 162, 39, 0.45);
+  text-underline-offset: 3px;
+  text-decoration-thickness: 1px;
+}
+
+.card-open em {
+  font-style: normal;
+  font-size: 0.8em;
+  color: var(--gold);
+}
+
+@media (hover: hover) {
+  .card-open:hover {
+    text-decoration-color: var(--gold-hi);
+  }
+}
+
+.card-open:focus-visible {
+  outline: 1px solid var(--gold);
+  outline-offset: 3px;
+  border-radius: 3px;
+}
+
+/* on a phone the name needs a bigger tap target than the line itself */
+@media (pointer: coarse), (max-width: 760px) {
+  .card-open {
+    display: inline-block;
+    padding: 2px 0 4px;
+  }
+}

@@ -4,6 +4,7 @@ description: A 100 mm Ecoflex finger modelled end to end in MATLAB and SoRoSim â
 date: 2026-10-17
 tools: [MATLAB, SoRoSim, Cosserat rods, PID control, Ecoflex]
 interactive: soft-finger
+gallery: soft-finger
 repo: https://github.com/hahahibaa/soft-finger-sim
 featured: true
 brief:

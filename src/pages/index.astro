@@ -171,7 +171,7 @@ const briefRows = (b: Record<string, string | undefined>) =>
     <div class="shead">
       <span class="snum">LV 2</span>
       <div><h2>Builds</h2></div>
-      <p class="blurb">Three worth reading first. Tap for the short version, or open the full log.</p>
+      <p class="blurb">Three worth reading first. Tap the name for the full log, or anywhere else on the card for the short version.</p>
     </div>
 
     <div class="cards">
@@ -179,7 +179,11 @@ const briefRows = (b: Record<string, string | undefined>) =>
         featured.map((p) => (
           <details class="card feat">
             <summary>
-              <span class="card-role">{p.data.title}</span>
+              <span class="card-role">
+                <a class="card-open" href={`/projects/${p.id}/`}>
+                  {p.data.title} <em>→</em>
+                </a>
+              </span>
               <span class="card-when">{p.data.date.getUTCFullYear()}</span>
               <span class="card-sub">{p.data.description}</span>
             </summary>
@@ -354,3 +358,10 @@ const briefRows = (b: Record<string, string | undefined>) =>
     }
   </section>
 </Base>
+
+<script is:inline>
+  /* a tap on the project name opens its page instead of toggling the card */
+  document.querySelectorAll('.card > summary .card-open').forEach((a) => {
+    a.addEventListener('click', (e) => e.stopPropagation());
+  });
+</script>

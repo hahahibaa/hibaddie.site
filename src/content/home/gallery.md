@@ -23,6 +23,17 @@ groups:
         caption: "Parked vs greedy vs learned: 50% of daylight in sun"
       - src: /gallery/sun-bot/day-plot.png
         caption: One day — states, clouds and panel current
+  - title: Soft pneumatic finger
+    slug: soft-finger
+    media:
+      - src: /gallery/soft-finger/bend-13kpa.png
+        caption: "13 kPa, 149° — the 3D model on the project page, curled almost onto itself"
+      - src: /gallery/soft-finger/bend-6kpa.png
+        caption: "6 kPa, 69° — the strain-limiting layer is the grey strip on the inside of the curve"
+      - src: /finger/step7b_sorosim_finger.png
+        caption: The finger in SoRoSim, and two very different models agreeing
+      - src: /finger/step4_pressure_dynamics.png
+        caption: "Valve size vs speed: the 1.2 mm valve overshoots to 130°"
   - title: SCARA arm
     slug: scara-arm
     media:

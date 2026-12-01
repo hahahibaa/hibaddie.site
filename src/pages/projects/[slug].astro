@@ -1,6 +1,9 @@
 ---
 import { getCollection, render } from 'astro:content';
 import Base from '../../layouts/Base.astro';
+import FingerSim from '../../components/FingerSim.astro';
+import FingerResults from '../../components/FingerResults.astro';
+import FingerNotes from '../../components/FingerNotes.astro';
 
 export async function getStaticPaths() {
   const projects = await getCollection('projects', (p) => !p.data.draft);
@@ -9,7 +12,7 @@ export async function getStaticPaths() {
 
 const { project } = Astro.props;
 const { Content } = await render(project);
-const { title, description, date, tools, repo, link } = project.data;
+const { title, description, date, tools, repo, link, interactive } = project.data;
 ---
 
 <Base title={title} description={description} type="article" date={date}>
@@ -25,6 +28,9 @@ const { title, description, date, tools, repo, link } = project.data;
         {link && <Fragment> · <a href={link}>link</a></Fragment>}
       </p>
     </header>
+    {interactive === 'soft-finger' && <FingerSim />}
     <div class="prose"><Content /></div>
+    {interactive === 'soft-finger' && <FingerResults />}
+    {interactive === 'soft-finger' && <FingerNotes repo={repo} />}
   </article>
 </Base>

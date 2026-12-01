@@ -79,6 +79,8 @@ const projects = defineCollection({
     link: z.string().optional(),
     featured: z.boolean().default(true),
     gallery: z.string().optional(), // slug of the matching gallery group
+    // id of an interactive hero component to render above the write-up
+    interactive: z.enum(['soft-finger']).optional(),
     // the expandable panel shown on the home page for featured work
     brief: z
       .object({

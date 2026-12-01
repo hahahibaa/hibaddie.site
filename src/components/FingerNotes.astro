@@ -1,0 +1,38 @@
+---
+interface Props {
+  repo?: string;
+}
+const { repo } = Astro.props;
+---
+
+<section class="fnotes" aria-labelledby="fnotes-h">
+  <h2 id="fnotes-h">Honest limits</h2>
+  <p>
+    These are simulations, not measurements. Every parameter comes from the literature or from a
+    guess, so the plots show trends and trade-offs rather than values you could design a gripper
+    around. The model has no chamber-wall ballooning, which is why large bends read high past about
+    16 kPa. The finger's springiness — 4 Hz with damping around 0.15 — and the valve discharge
+    coefficient are guesses; the inflate cycle on this page uses damping 0.18, tuned so the peaks
+    match my Step 4 run. Real solenoid valves switch on and off with PWM instead of opening
+    smoothly, the grip force is a lumped base-moment estimate, and several of the PID gains sit at
+    the edge of the grid I searched.
+  </p>
+
+  <h2>Next</h2>
+  <p>
+    Measure the real finger: bend angle against pressure, tip force on a load cell, and video of a
+    fast inflate and vent. Then calibrate both models against that data — the shear modulus in the
+    hyperelastic model, E in SoRoSim, and the damping guess — and see which one predicts better.
+    After that, the two-loop controller runs on an ESP32 with a pressure sensor and an IMU.
+  </p>
+
+  {
+    repo ? (
+      <p class="fnotes-repo">
+        <a href={repo}>Scripts and plots on GitHub →</a>
+      </p>
+    ) : (
+      <p class="fnotes-repo">TODO: add the GitHub repo link.</p>
+    )
+  }
+</section>

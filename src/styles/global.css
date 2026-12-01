@@ -2018,3 +2018,673 @@ body.scrolling .click-me {
   opacity: 0;
   transform: translateY(6px);
 }
+
+/* ============================================================
+   soft-finger project page: 3D sim, charts, results
+   ============================================================ */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.fsim {
+  margin: 2.2rem 0 2.6rem;
+  padding-top: 1.4rem;
+  border-top: 1px solid var(--rule);
+}
+
+.fsim-h {
+  font-family: var(--pixel);
+  font-size: 15px;
+  font-weight: 400;
+  letter-spacing: 0.02em;
+  color: var(--gold-soft);
+  margin: 0 0 0.35rem;
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+}
+
+.fsim-kicker {
+  font-family: var(--mono);
+  font-size: 9.5px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--soft);
+}
+
+.fsim-lede {
+  margin: 0 0 1.1rem;
+  max-width: 62ch;
+  color: var(--soft);
+  font-size: 15.5px;
+  line-height: 1.6;
+}
+
+.fmono {
+  font-family: var(--mono);
+  font-size: 0.92em;
+  color: var(--paper);
+}
+
+.fsim-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.22fr) minmax(0, 1fr);
+  gap: 18px;
+  align-items: start;
+}
+
+/* the 3D canvas: fixed aspect so nothing shifts while three.js loads */
+.fsim-view {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  min-height: 260px;
+  border: 1px solid var(--rule);
+  border-radius: 12px;
+  background: radial-gradient(120% 120% at 68% 18%, #1b1b1b 0%, #0d0d0d 62%, #0a0a0a 100%);
+  overflow: hidden;
+  /* vertical swipes still scroll the page; sideways drags bend the finger */
+  touch-action: pan-y;
+  cursor: grab;
+}
+
+.fsim-view.grabbing {
+  cursor: grabbing;
+}
+
+.fsim-nudge {
+  position: absolute;
+  left: 50%;
+  bottom: 12px;
+  transform: translateX(-50%);
+  margin: 0;
+  padding: 5px 11px;
+  border: 1px solid var(--rule);
+  border-radius: 999px;
+  background: rgba(10, 10, 10, 0.78);
+  font-family: var(--mono);
+  font-size: 10px;
+  letter-spacing: 0.08em;
+  color: var(--gold-soft);
+  pointer-events: none;
+  animation: fsim-pulse 2.6s ease-in-out infinite;
+}
+
+@keyframes fsim-pulse {
+  0%,
+  100% {
+    opacity: 0.55;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fsim-nudge {
+    animation: none;
+  }
+}
+
+.fsim-view canvas {
+  display: block;
+  width: 100% !important;
+  height: 100% !important;
+}
+
+.fsim-boot {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+}
+
+.fsim-boot span {
+  width: 76px;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--gold), transparent);
+  animation: fsim-sweep 1.4s ease-in-out infinite;
+}
+
+@keyframes fsim-sweep {
+  0%,
+  100% {
+    opacity: 0.15;
+    transform: scaleX(0.5);
+  }
+  50% {
+    opacity: 1;
+    transform: scaleX(1);
+  }
+}
+
+.fsim-view.fsim-failed::after {
+  content: 'The 3D view needs WebGL. The chart and the plots below still work.';
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  padding: 24px;
+  text-align: center;
+  color: var(--soft);
+  font-family: var(--mono);
+  font-size: 11px;
+  line-height: 1.6;
+}
+
+.fsim-cap {
+  margin: 8px 0 0;
+  font-family: var(--mono);
+  font-size: 10.5px;
+  line-height: 1.6;
+  color: var(--soft);
+}
+
+/* readouts */
+.fsim-read {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1px;
+  margin: 0 0 14px;
+  background: var(--rule);
+  border: 1px solid var(--rule);
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+.fsim-read > div {
+  background: var(--panel);
+  padding: 8px 10px;
+}
+
+.fsim-read dt {
+  font-family: var(--mono);
+  font-size: 9px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--soft);
+}
+
+.fsim-read dd {
+  margin: 2px 0 0;
+  font-family: var(--mono);
+  font-size: 12px;
+  color: var(--soft);
+}
+
+.fsim-read dd b {
+  font-family: var(--pixel);
+  font-size: 14px;
+  font-weight: 400;
+  color: var(--gold-hi);
+  margin-right: 3px;
+}
+
+/* charts */
+.fsim-chart,
+.fsim-traces figure {
+  margin: 0;
+}
+
+.fsim-chart svg,
+.fsim-traces svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+
+.fsim .ax text {
+  font-family: var(--mono);
+  font-size: 8.5px;
+  fill: var(--soft);
+}
+
+.fsim .ax .unit {
+  font-size: 8px;
+  letter-spacing: 0.1em;
+  fill: #6e6e6e;
+}
+
+.fsim .grid {
+  stroke: var(--rule);
+  stroke-width: 1;
+}
+
+.fsim polyline {
+  fill: none;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+  vector-effect: non-scaling-stroke;
+}
+
+.fsim polyline.c1 {
+  stroke: var(--gold-hi);
+  stroke-width: 1.8;
+}
+
+.fsim polyline.c2 {
+  stroke: #7f7f7f;
+  stroke-width: 1.4;
+  stroke-dasharray: 4 3;
+}
+
+.fsim polyline.c3 {
+  stroke: var(--gold-soft);
+  stroke-width: 1.6;
+}
+
+.fsim .mark line {
+  stroke: #4a4a4a;
+  stroke-width: 1;
+}
+
+.fsim .mark .d1 {
+  fill: var(--gold-hi);
+}
+
+.fsim .mark .d2 {
+  fill: #0a0a0a;
+  stroke: #9a9a9a;
+  stroke-width: 1.4;
+}
+
+.fsim[data-model='2'] polyline.c1 {
+  stroke: #7f7f7f;
+  stroke-width: 1.4;
+  stroke-dasharray: 4 3;
+}
+
+.fsim[data-model='2'] polyline.c2 {
+  stroke: var(--gold-hi);
+  stroke-width: 1.8;
+  stroke-dasharray: none;
+}
+
+.fsim-chart figcaption,
+.fsim-traces figcaption {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 14px;
+  margin-top: 4px;
+  font-family: var(--mono);
+  font-size: 9.5px;
+  color: var(--soft);
+}
+
+.fsim-chart figcaption span::before {
+  content: '';
+  display: inline-block;
+  width: 12px;
+  height: 0;
+  margin-right: 6px;
+  vertical-align: 3px;
+  border-top: 2px solid currentColor;
+}
+
+.fsim-chart figcaption .k1 {
+  color: var(--gold-hi);
+}
+
+.fsim-traces {
+  margin-top: 14px;
+  display: grid;
+  gap: 10px;
+}
+
+.fsim-traces figcaption b {
+  color: var(--gold-hi);
+  font-weight: 400;
+}
+
+/* controls */
+.fsim-ctl {
+  margin-top: 16px;
+  padding: 14px 16px;
+  border: 1px solid var(--rule);
+  border-radius: 12px;
+  background: var(--panel);
+  display: grid;
+  gap: 14px;
+}
+
+.fsim-slider {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 12px;
+}
+
+.fsim-slider > span {
+  font-family: var(--mono);
+  font-size: 10px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--soft);
+}
+
+.fsim-slider output {
+  font-family: var(--pixel);
+  font-size: 14px;
+  color: var(--gold-hi);
+  min-width: 8ch;
+  text-align: right;
+}
+
+.fsim-ctl input[type='range'] {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  height: 22px;
+  background: transparent;
+  cursor: pointer;
+}
+
+.fsim-ctl input[type='range']::-webkit-slider-runnable-track {
+  height: 2px;
+  background: #3a3a3a;
+  border-radius: 2px;
+}
+
+.fsim-ctl input[type='range']::-moz-range-track {
+  height: 2px;
+  background: #3a3a3a;
+  border-radius: 2px;
+}
+
+.fsim-ctl input[type='range']::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 16px;
+  height: 16px;
+  margin-top: -7px;
+  border-radius: 50%;
+  background: var(--gold-hi);
+  border: 2px solid #0a0a0a;
+  box-shadow: 0 0 0 1px var(--gold);
+}
+
+.fsim-ctl input[type='range']::-moz-range-thumb {
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: var(--gold-hi);
+  border: 2px solid #0a0a0a;
+}
+
+.fsim-ctl input[type='range']:focus-visible {
+  outline: 1px solid var(--gold);
+  outline-offset: 4px;
+  border-radius: 4px;
+}
+
+.fsim-ctl input[type='range']:disabled {
+  opacity: 0.5;
+}
+
+.fsim-hint {
+  grid-column: 1 / -1;
+  margin: 4px 0 0;
+  font-family: var(--mono);
+  font-size: 9.5px;
+  line-height: 1.6;
+  color: #6e6e6e;
+}
+
+.fsim-ctl-split {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 14px;
+  align-items: center;
+}
+
+.fsim-seg {
+  display: flex;
+  align-items: center;
+  gap: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.fsim-seg legend {
+  float: left;
+  padding: 0 10px 0 0;
+  font-family: var(--mono);
+  font-size: 9px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--soft);
+}
+
+.fsim-seg label {
+  position: relative;
+}
+
+.fsim-seg input {
+  position: absolute;
+  opacity: 0;
+  width: 100%;
+  height: 100%;
+  left: 0;
+  top: 0;
+  margin: 0;
+  cursor: pointer;
+}
+
+.fsim-seg span {
+  display: block;
+  padding: 5px 11px;
+  border: 1px solid var(--rule);
+  font-family: var(--mono);
+  font-size: 10.5px;
+  color: var(--soft);
+  background: #101010;
+}
+
+.fsim-seg label:first-of-type span {
+  border-radius: 7px 0 0 7px;
+}
+
+.fsim-seg label:last-of-type span {
+  border-radius: 0 7px 7px 0;
+  border-left: 0;
+}
+
+.fsim-seg input:checked + span {
+  color: #0a0a0a;
+  background: var(--gold-soft);
+  border-color: var(--gold-soft);
+}
+
+.fsim-seg input:focus-visible + span {
+  outline: 1px solid var(--gold);
+  outline-offset: 2px;
+}
+
+.fsim-play {
+  margin-left: auto;
+  padding: 6px 14px;
+  border: 1px solid var(--gold);
+  border-radius: 8px;
+  background: transparent;
+  color: var(--gold-hi);
+  font-family: var(--pixel);
+  font-size: 11px;
+  cursor: pointer;
+  transition: background 150ms ease, color 150ms ease;
+}
+
+@media (hover: hover) {
+  .fsim-play:hover {
+    background: var(--gold-soft);
+    border-color: var(--gold-soft);
+    color: #0a0a0a;
+  }
+}
+
+.fsim-play:focus-visible {
+  outline: 1px solid var(--gold);
+  outline-offset: 3px;
+}
+
+/* results gallery */
+.fres {
+  margin: 2.4rem 0 0;
+  padding-top: 1.4rem;
+  border-top: 1px solid var(--rule);
+}
+
+.fres h2,
+.fnotes h2 {
+  font-family: var(--pixel);
+  font-size: 14px;
+  font-weight: 400;
+  letter-spacing: 0.02em;
+  color: var(--gold-soft);
+  margin: 0 0 0.3rem;
+}
+
+.fres-lede {
+  margin: 0 0 1.1rem;
+  color: var(--soft);
+  font-size: 15.5px;
+}
+
+.fres-grid {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px 22px;
+}
+
+.fres-grid li {
+  display: grid;
+  gap: 8px;
+}
+
+.fres-thumb {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 4 / 3;
+  border-radius: 10px;
+}
+
+.fres-thumb img {
+  object-fit: contain;
+  background: #f4f4f4;
+}
+
+.fres-meta {
+  display: grid;
+  gap: 2px;
+}
+
+.fres-meta em {
+  font-family: var(--mono);
+  font-size: 9px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  font-style: normal;
+  color: var(--gold);
+}
+
+.fres-meta b {
+  font-weight: 500;
+  font-size: 15.5px;
+  color: var(--paper);
+}
+
+.fres-meta span {
+  font-size: 14.5px;
+  line-height: 1.55;
+  color: var(--soft);
+}
+
+/* closing notes */
+.fnotes {
+  margin: 2.4rem 0 0;
+  padding-top: 1.4rem;
+  border-top: 1px solid var(--rule);
+}
+
+.fnotes h2 {
+  margin-top: 1.6rem;
+}
+
+.fnotes h2:first-child {
+  margin-top: 0;
+}
+
+.fnotes p {
+  margin: 0.4rem 0 0;
+  max-width: 68ch;
+  color: var(--soft);
+}
+
+.fnotes-repo {
+  font-family: var(--mono);
+  font-size: 12px;
+  margin-top: 1.4rem !important;
+}
+
+/* ---- narrow screens ---- */
+@media (max-width: 860px) {
+  .fsim-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .fsim-view {
+    aspect-ratio: 5 / 4;
+  }
+  .fres-grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 18px;
+  }
+}
+
+@media (max-width: 520px) {
+  .fsim-h {
+    font-size: 13.5px;
+  }
+  .fsim-ctl {
+    padding: 12px;
+  }
+  .fsim-slider {
+    grid-template-columns: minmax(0, 1fr) auto;
+  }
+  .fsim-slider > span {
+    grid-column: 1 / -1;
+  }
+  .fsim-read {
+    grid-template-columns: 1fr 1fr;
+  }
+  .fsim-ctl-split {
+    gap: 10px;
+  }
+  .fsim-play {
+    margin-left: 0;
+    width: 100%;
+    padding: 9px 14px;
+  }
+  .fsim-seg {
+    flex-wrap: wrap;
+  }
+  .fsim-view {
+    min-height: 240px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fsim-boot span {
+    animation: none;
+  }
+}

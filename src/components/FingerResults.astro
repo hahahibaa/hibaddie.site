@@ -1,0 +1,80 @@
+---
+/* The MATLAB plots, straight out of C:\…\MATLAB SOFT FINGER.
+   Captions are the README's own wording, trimmed. Thumbnails hook into the
+   site-wide Lightbox in Base.astro through the shared .thumb contract. */
+const plots = [
+  {
+    file: 'step7b_sorosim_finger',
+    plate: 'Step 7b',
+    title: 'Two models agreeing',
+    caption:
+      'The finger in SoRoSim, and two very different models agreeing: the hyperelastic model starts about 25% lower and is nearly identical by 12 kPa.',
+  },
+  {
+    file: 'step5_pid_control',
+    plate: 'Step 5',
+    title: 'Closed-loop bend control',
+    caption:
+      'On a finger 20% stiffer than the model, pressure-only control ends up to 20° off. The two-loop PID with a bend sensor stays within 1.5°.',
+  },
+  {
+    file: 'step4_pressure_dynamics',
+    plate: 'Step 4',
+    title: 'Valve size vs speed',
+    caption: 'Valve size against speed: the 1.2 mm valve is fast but overshoots to 130°, the 0.6 mm valve is smooth.',
+  },
+  {
+    file: 'step3_param_sweep',
+    plate: 'Step 3',
+    title: 'Design sweep',
+    caption:
+      'Side-wall thickness and silicone choice set the pressure a 90° bend needs: Ecoflex 00-30 9 kPa, 00-50 17 kPa, Dragon Skin 10 29 kPa, Elastosil 89 kPa.',
+  },
+  {
+    file: 'step2_bend_vs_pressure',
+    plate: 'Step 2',
+    title: 'Bend angle vs pressure',
+    caption: 'Pressure to bend angle: about 111° at 10 kPa, over-predicting past roughly 16 kPa because it ignores wall ballooning.',
+  },
+  {
+    file: 'step6_grip_force',
+    plate: 'Step 6',
+    title: 'Fingertip grip force',
+    caption: 'Grip force. Holding a 60 g egg by pinch needs about 50 kPa; a wrapping grasp needs far less.',
+  },
+  {
+    file: 'step1_material_model',
+    plate: 'Step 1',
+    title: 'Silicone material models',
+    caption: 'Silicone stress-stretch curves. Neo-Hookean is fine up to about 30% stretch, and well off by 100%.',
+  },
+];
+---
+
+<section class="fres" aria-labelledby="fres-h" data-gallery-scope>
+  <h2 id="fres-h">Results</h2>
+  <p class="fres-lede">Every plot is a MATLAB output from the folder of scripts. Click one to see it full size.</p>
+  <ul class="fres-grid">
+    {
+      plots.map((p) => (
+        <li>
+          <button
+            class="thumb fres-thumb"
+            type="button"
+            data-src={`/finger/${p.file}.png`}
+            data-caption={p.caption}
+            data-plate={p.plate}
+            aria-label={`${p.plate}: ${p.title} — open full size`}
+          >
+            <img src={`/finger/${p.file}.png`} alt={`${p.plate}: ${p.title}`} width="560" height="420" loading="lazy" decoding="async" />
+          </button>
+          <div class="fres-meta">
+            <em>{p.plate}</em>
+            <b>{p.title}</b>
+            <span>{p.caption}</span>
+          </div>
+        </li>
+      ))
+    }
+  </ul>
+</section>

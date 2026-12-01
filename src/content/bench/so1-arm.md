@@ -1,6 +1,6 @@
 ---
-title: SO1 arm humanoid
-description: Building an open-source humanoid arm from printed parts.
+title: SO1 arm leader and follower
+description: Building an open-source leader and follower arm from printed parts.
 date: 2026-11-18
 status: in progress
 draft: false
